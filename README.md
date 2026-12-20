@@ -4,6 +4,7 @@
 backend services) and I measure what I build.
 
 [📖 Inference From Scratch (book)](https://hackingsage.github.io/inference-engine/) ·
+[📗 Ultimate Backend Engineer (book)](https://hackingsage.github.io/ultimate-backend-engineer/) ·
 [LinkedIn](https://linkedin.com/in/arul-tripathi) ·
 Codeforces 1700+
 
@@ -21,6 +22,17 @@ An LLM inference stack built from zero, plus a [43-chapter book](https://hacking
 - **Runs** SmolLM2, Llama 3.2 and Qwen2.5, with constrained JSON decoding, tool calling, tracing and an agent eval suite.
 
 **Want to learn this by doing?** The [open issues](https://github.com/hackingsage/inference-engine/issues) say what each one teaches and where to start. Two of them need no code.
+
+---
+
+### 🚧 Building now: [Ultimate Backend Engineer](https://github.com/hackingsage/ultimate-backend-engineer)
+
+Nine backend systems in **Go** and **Python**, built from scratch and then connected, plus a [book](https://hackingsage.github.io/ultimate-backend-engineer/) that breaks each one on purpose before fixing it.
+**1 of 9 done:** a double-entry ledger API on PostgreSQL. Next: job queue, API gateway, distributed cache, message broker, RAG platform, webhooks, real-time analytics, service registry.
+
+- **No lost or invented money**: the books still balance after hundreds of concurrent transfers, and after the server is killed in the middle of a load run.
+- **Safe retries**: 50 identical requests at once make one transfer and get 50 byte-identical answers.
+- **Measured, with the cost shown**: a median of 4,226 transfers/s across 1,000 accounts on a laptop, and 804/s when everybody uses the same two, because locked rows take turns. [How and why](https://hackingsage.github.io/ultimate-backend-engineer/api/testing.html).
 
 ---
 
