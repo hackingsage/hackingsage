@@ -28,11 +28,12 @@ An LLM inference stack built from zero, plus a [43-chapter book](https://hacking
 ### 🚧 Building now: [Ultimate Backend Engineer](https://github.com/hackingsage/ultimate-backend-engineer)
 
 Nine backend systems in **Go** and **Python**, built from scratch and then connected, plus a [book](https://hackingsage.github.io/ultimate-backend-engineer/) that breaks each one on purpose before fixing it.
-**2 of 9 done:** a double-entry ledger API and a job queue, both on PostgreSQL. Next: API gateway, distributed cache, message broker, RAG platform, webhooks, real-time analytics, service registry.
+**3 of 9 done:** a double-entry ledger API and a job queue on PostgreSQL, and an API gateway in front of the ledger. Next: distributed cache, message broker, RAG platform, webhooks, real-time analytics, service registry.
 
 - **No lost or invented money**: the books still balance after hundreds of concurrent transfers, and after the server is killed in the middle of a load run.
 - **Safe retries**: 50 identical requests at once make one transfer and get 50 byte-identical answers.
 - **Jobs that survive crashes**: while 3,000 scheduled transfers run, a test kills queue servers and workers again and again. Some payments get sent twice, and exactly 3,000 arrive. [How](https://hackingsage.github.io/ultimate-backend-engineer/queue/chaos.html).
+- **A dying server that nobody notices**: the gateway lost one of three ledgers under load, three times, and 0 of 73,558 transfers failed. It repeats only what is safe to repeat. [How](https://hackingsage.github.io/ultimate-backend-engineer/gateway/plugs.html).
 - **Measured, with the cost shown**: a median of 4,226 transfers/s across 1,000 accounts on a laptop, and 804/s when everybody uses the same two, because locked rows take turns. [How and why](https://hackingsage.github.io/ultimate-backend-engineer/api/testing.html).
 
 ---
