@@ -11,13 +11,16 @@ Codeforces 1700+
 
 ### ⭐ Flagship: [Inference From Scratch](https://github.com/hackingsage/inference-engine)
 
-An LLM inference stack built from zero, plus a [35-chapter book](https://hackingsage.github.io/inference-engine/) that teaches every line of it.
-**Rust** engine · **Go** OpenAI-compatible gateway · **Python** agent · **Vulkan** GPU backend
+An LLM inference stack built from zero, plus a [43-chapter book](https://hackingsage.github.io/inference-engine/) that teaches how it works, for people who know only basic syntax.
+**Rust** engine · **Go** OpenAI-compatible gateway and chat app · **Python** agent · **Vulkan** GPU backend
 
-- **3× faster decode on a laptop CPU**: hand-written AVX2 / AVX-VNNI int8 kernels for GGUF Q8_0, Q4_K and Q6_K (bit-identical to llama.cpp's reference), measured against the memory roofline.
-- **Continuous batching over a paged KV cache** with vLLM-style prefix sharing: median time-to-first-token at 8 concurrent users went from 11.5 s to 3.0 s.
-- **Whole forward pass on an Intel Arc iGPU** in Vulkan compute shaders; logits match an exact CPU reference to ~5e-6.
-- **Constrained JSON decoding**, native tool calling, an eval suite, MCP client and load tester, all tested in CI on Linux and Windows.
+- **From 25 to 95 tokens/s on a laptop CPU** (360M model): AVX2 and AVX-VNNI int8 kernels, measured against the memory roofline.
+- **GPU and CPU share the work**: an Intel Arc iGPU reads the prompt and the CPU writes the answer. On a 1.7B model, the first word of a 513-token prompt arrives in 1.2 s instead of 7.1 s.
+- **Continuous batching over a paged KV cache** with prefix sharing: median time to first token with 8 users went from 11.5 s to 3.0 s.
+- **Checked against llama.cpp**: identical token ids on four models, and an [honest speed comparison](https://hackingsage.github.io/inference-engine/advanced/vs-llamacpp.html) of where it ties, where it loses, and why.
+- **Runs** SmolLM2, Llama 3.2 and Qwen2.5, with constrained JSON decoding, tool calling, tracing and an agent eval suite.
+
+**Want to learn this by doing?** The [open issues](https://github.com/hackingsage/inference-engine/issues) say what each one teaches and where to start. Two of them need no code.
 
 ---
 
