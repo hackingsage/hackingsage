@@ -28,7 +28,7 @@ An LLM inference stack built from zero, plus a [43-chapter book](https://hacking
 ### 🚧 Building now: [Ultimate Backend Engineer](https://github.com/hackingsage/ultimate-backend-engineer)
 
 Nine backend systems in **Go** and **Python**, built from scratch and then connected, plus a [book](https://hackingsage.github.io/ultimate-backend-engineer/) that breaks each one on purpose before fixing it.
-**5 of 9 done:** a double-entry ledger API and a job queue on PostgreSQL, an API gateway in front of the ledger, a distributed cache, and a message broker. Next: RAG platform, webhooks, real-time analytics, service registry.
+**6 of 9 done:** a double-entry ledger API and a job queue on PostgreSQL, an API gateway in front of the ledger, a distributed cache, a message broker, and a RAG platform. Next: webhooks, real-time analytics, service registry.
 
 - **No lost or invented money**: the books still balance after hundreds of concurrent transfers, and after the server is killed in the middle of a load run.
 - **Safe retries**: 50 identical requests at once make one transfer and get 50 byte-identical answers.
@@ -36,6 +36,7 @@ Nine backend systems in **Go** and **Python**, built from scratch and then conne
 - **A dying server that nobody notices**: the gateway lost one of three ledgers under load, three times, and 0 of 73,558 transfers failed. It repeats only what is safe to repeat. [How](https://hackingsage.github.io/ultimate-backend-engineer/gateway/plugs.html).
 - **A cache that votes**: three nodes elect who is in charge of which keys. When one is killed, another takes over in about 2 seconds, and 100,000 simulated disasters never produced two leaders. [How](https://hackingsage.github.io/ultimate-backend-engineer/cache/voting.html).
 - **Events that survive power cuts**: the broker confirms an event only once it's on disk, and 4,000 simulated power cuts never lost a confirmed one. The ledger's events go out through an outbox, and a test that kills everything still ends with every balance exactly right. [How](https://hackingsage.github.io/ultimate-backend-engineer/broker/killing.html).
+- **Answers from documents, with the search measured**: on 52 questions about the book itself, written before any search ran, the right passage is in the top five for 69% when search by words and by meaning are combined, against 44% and 62% alone. [How](https://hackingsage.github.io/ultimate-backend-engineer/rag/measuring.html).
 - **Measured, with the cost shown**: a median of 4,226 transfers/s across 1,000 accounts on a laptop, and 804/s when everybody uses the same two, because locked rows take turns. [How and why](https://hackingsage.github.io/ultimate-backend-engineer/api/testing.html).
 
 ---
