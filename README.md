@@ -28,7 +28,7 @@ An LLM inference stack built from zero, plus a [43-chapter book](https://hacking
 ### 🚧 Building now: [Ultimate Backend Engineer](https://github.com/hackingsage/ultimate-backend-engineer)
 
 Nine backend systems in **Go** and **Python**, built from scratch and then connected, plus a [book](https://hackingsage.github.io/ultimate-backend-engineer/) that breaks each one on purpose before fixing it.
-**7 of 9 done:** a double-entry ledger API and a job queue on PostgreSQL, an API gateway in front of the ledger, a distributed cache, a message broker, a RAG platform, and webhooks. Next: real-time analytics, service registry.
+**8 of 9 done:** a double-entry ledger API and a job queue on PostgreSQL, an API gateway in front of the ledger, a distributed cache, a message broker, a RAG platform, webhooks, and real-time analytics. Next: a service registry.
 
 - **No lost or invented money**: the books still balance after hundreds of concurrent transfers, and after the server is killed in the middle of a load run.
 - **Safe retries**: 50 identical requests at once make one transfer and get 50 byte-identical answers.
@@ -38,6 +38,7 @@ Nine backend systems in **Go** and **Python**, built from scratch and then conne
 - **Events that survive power cuts**: the broker confirms an event only once it's on disk, and 4,000 simulated power cuts never lost a confirmed one. The ledger's events go out through an outbox, and a test that kills everything still ends with every balance exactly right. [How](https://hackingsage.github.io/ultimate-backend-engineer/broker/killing.html).
 - **Answers from documents, with the search measured**: on 52 questions about the book itself, written before any search ran, the right passage is in the top five for 69% when search by words and by meaning are combined, against 44% and 62% alone. [How](https://hackingsage.github.io/ultimate-backend-engineer/rag/measuring.html).
 - **Webhooks that arrive in order**: the news about one account keeps its order, and when a call fails, only that account waits. A test kills the programs ten times while the receivers refuse, lie and hang up, and still every event arrives. Beside 30 servers that hang, news takes a median of about 0.15 seconds, as without them. [How](https://hackingsage.github.io/ultimate-backend-engineer/webhooks/everything.html).
+- **Analytics that count each transfer once**: events go into column files of our own format, and a transfer shows up in the answers after about 0.6 seconds. A test kills the programs twelve times and holds one ledger's events back, and still every minute matches the ledgers. With 10 million events, a month takes 0.2 to 1.3 seconds: faster than PostgreSQL with an index, but DuckDB wins most of the big questions. [How](https://hackingsage.github.io/ultimate-backend-engineer/analytics/everything.html).
 - **Measured, with the cost shown**: a median of 4,226 transfers/s across 1,000 accounts on a laptop, and 804/s when everybody uses the same two, because locked rows take turns. [How and why](https://hackingsage.github.io/ultimate-backend-engineer/api/testing.html).
 
 ---
