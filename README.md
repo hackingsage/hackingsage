@@ -48,7 +48,7 @@ Nine backend systems in **Go** and **Python**, built from scratch and then conne
 ### 📙 [A Cloud From Scratch](https://github.com/hackingsage/cloud-from-scratch)
 
 What runs under every server, built in **C**, **Rust** and **Go**: eight projects from a memory allocator up to a virtual machine, plus a [book](https://hackingsage.github.io/cloud-from-scratch/) that shows each one going wrong before it works.
-**1 of 8 done:** a memory allocator in C that replaces `malloc` in programs that don't know about it. Next: a debugger.
+**2 of 8 done:** a memory allocator in C that replaces `malloc` in programs that don't know about it, and a [debugger](https://hackingsage.github.io/cloud-from-scratch/debug/control.html) in Rust that finds the line which overwrites a variable. Next: an async runtime.
 
 - **Runs real programs**: 823 of Python's own tests, Git and SQLite pass with it, without changing a line of them. [How](https://hackingsage.github.io/cloud-from-scratch/alloc/real-programs.html).
 - **A heap for every thread**: no lock in the usual case, and blocks that another thread frees go home over an atomic list. With one lock instead, 16 threads were over 60 times slower than one. [How](https://hackingsage.github.io/cloud-from-scratch/alloc/threads.html).
