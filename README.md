@@ -53,7 +53,7 @@ What runs under every server, built in **C**, **Rust** and **Go**: eight project
 - **Runs real programs**: 823 of Python's own tests, Git and SQLite pass with it, without changing a line of them. [How](https://hackingsage.github.io/cloud-from-scratch/alloc/real-programs.html).
 - **A heap for every thread**: no lock in the usual case, and blocks that another thread frees go home over an atomic list. With one lock instead, 16 threads were over 60 times slower than one. [How](https://hackingsage.github.io/cloud-from-scratch/alloc/threads.html).
 - **Tests that are tested**: eleven mistakes are planted on purpose, such as a race or a missing fork handler, and the tests catch each one. [How](https://hackingsage.github.io/cloud-from-scratch/alloc/proof.html#who-tests-the-tests).
-- **Measured against glibc, jemalloc and mimalloc**: ahead of all three with mixed sizes and 16 threads, and four to five times slower than the last two with large blocks. [All numbers](https://hackingsage.github.io/cloud-from-scratch/alloc/proof.html#how-fast-is-it).
+- **Measured against glibc, jemalloc and mimalloc**: with mixed sizes and 16 threads it is three times as fast as glibc and just ahead of mimalloc; with large blocks it is 3 to 6 times slower than jemalloc and mimalloc. [All numbers](https://hackingsage.github.io/cloud-from-scratch/alloc/proof.html#how-fast-is-it).
 
 ---
 
