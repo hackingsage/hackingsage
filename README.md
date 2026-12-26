@@ -5,6 +5,7 @@ backend services) and I measure what I build.
 
 [📖 Inference From Scratch (book)](https://hackingsage.github.io/inference-engine/) ·
 [📗 Ultimate Backend Engineer (book)](https://hackingsage.github.io/ultimate-backend-engineer/) ·
+[📙 A Cloud From Scratch (book)](https://hackingsage.github.io/cloud-from-scratch/) ·
 [LinkedIn](https://linkedin.com/in/arul-tripathi) ·
 Codeforces 1700+
 
@@ -41,6 +42,18 @@ Nine backend systems in **Go** and **Python**, built from scratch and then conne
 - **Analytics that count each transfer once**: events go into column files of our own format, and a transfer shows up in the answers after about 0.6 seconds. A test kills the programs twelve times and holds one ledger's events back, and still every minute matches the ledgers. With 10 million events, a month takes 0.2 to 1.3 seconds: faster than PostgreSQL with an index, but DuckDB wins most of the big questions. [How](https://hackingsage.github.io/ultimate-backend-engineer/analytics/everything.html).
 - **A list of services that survives its own servers**: three nodes agree through a Raft written from scratch, and a new leader takes over in 1 to 2 seconds. A test kills ledgers, nodes and whole machines, and once hides the registry from everybody for 40 seconds. In eight runs, all 137,328 payments went through, each exactly once. [How](https://hackingsage.github.io/ultimate-backend-engineer/registry/nobody.html).
 - **Measured, with the cost shown**: a median of 4,226 transfers/s across 1,000 accounts on a laptop, and 804/s when everybody uses the same two, because locked rows take turns. [How and why](https://hackingsage.github.io/ultimate-backend-engineer/api/testing.html).
+
+---
+
+### 📙 [A Cloud From Scratch](https://github.com/hackingsage/cloud-from-scratch)
+
+What runs under every server, built in **C**, **Rust** and **Go**: eight projects from a memory allocator up to a virtual machine, plus a [book](https://hackingsage.github.io/cloud-from-scratch/) that shows each one going wrong before it works.
+**1 of 8 done:** a memory allocator in C that replaces `malloc` in programs that don't know about it. Next: a debugger.
+
+- **Runs real programs**: 823 of Python's own tests, Git and SQLite pass with it, without changing a line of them. [How](https://hackingsage.github.io/cloud-from-scratch/alloc/real-programs.html).
+- **A heap for every thread**: no lock in the usual case, and blocks that another thread frees go home over an atomic list. With one lock instead, 16 threads were over 60 times slower than one. [How](https://hackingsage.github.io/cloud-from-scratch/alloc/threads.html).
+- **Tests that are tested**: eleven mistakes are planted on purpose, such as a race or a missing fork handler, and the tests catch each one. [How](https://hackingsage.github.io/cloud-from-scratch/alloc/proof.html#who-tests-the-tests).
+- **Measured against glibc, jemalloc and mimalloc**: ahead of all three with mixed sizes and 16 threads, and four to five times slower than the last two with large blocks. [All numbers](https://hackingsage.github.io/cloud-from-scratch/alloc/proof.html#how-fast-is-it).
 
 ---
 
